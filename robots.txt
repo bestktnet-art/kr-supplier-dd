@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /kr-supplier-dd/qa/
+
+Sitemap: https://bestktnet-art.github.io/kr-supplier-dd/sitemap.xml
