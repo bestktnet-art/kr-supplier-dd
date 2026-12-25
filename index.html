@@ -131,6 +131,39 @@
   .plans-note .wl{font-size:14px;color:#4c3d26;background:var(--cream);border-radius:10px;padding:14px 16px}
   .plans-note b{color:var(--navy)}
 
+  /* Checkout — PayPal / debit or credit card (USD, one-time) */
+  .pay{margin-top:22px;border-top:1px dashed #c7d2dd;padding-top:16px;display:grid;gap:10px}
+  .pay-title{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+  .pay-consent{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;line-height:1.5;color:#2b3c4e;cursor:pointer}
+  .pay-consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+  .pay-consent:has(input:checked){background:#eef7f5;border-color:#b9dcd6}
+  .pay-consent:has(input:disabled){opacity:.6;cursor:default}
+  .pay-consent:focus-within{outline:3px solid #7cc6c2;outline-offset:2px}
+  .pay-locked{margin:0;font-size:12.5px;line-height:1.5;color:#6b4d16;background:var(--cream);border:1px dashed #e2c894;border-radius:8px;padding:9px 12px;text-align:center}
+  .pay-locked[hidden]{display:none}
+  .pp-wrap{display:grid;gap:8px;min-height:0;z-index:0}
+  .pp-wrap.is-locked{opacity:.38;filter:grayscale(.5);pointer-events:none;user-select:none}
+  .pp-slot{min-height:0;z-index:0}
+  .pp-slot:empty{display:none}
+  .pay-cards{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .pay-cards[hidden]{display:none}
+  .pay-note{margin:0;font-size:12.5px;line-height:1.55;color:#4c3d26;background:var(--cream);border:1px solid #efdfc4;border-radius:8px;padding:10px 12px}
+  .pay-note b{color:#3d2d12}
+  .pay-status{margin:0;font-size:12.5px;line-height:1.5;color:#284679;background:#eef2f9;border:1px solid #d2ddef;border-radius:8px;padding:9px 12px}
+  .pay-status:empty{display:none}
+  .pay-status.err{color:#8c1d32;background:#fff5f7;border-color:#e5a9b5}
+  .pay-done{border:1.5px solid #2e8b57;background:#f1faf4;border-radius:10px;padding:16px 16px 14px}
+  .pay-done[hidden]{display:none}
+  .pay-done h4{margin:0 0 6px;font-size:1rem;line-height:1.35;color:#134a31}
+  .pay-done .done-sub{margin:0 0 12px;font-size:13px;line-height:1.55;color:#245c41}
+  .pay-done dl{display:grid;grid-template-columns:minmax(0,34%) 1fr;gap:4px 10px;margin:0 0 13px;font-size:13px;line-height:1.45}
+  .pay-done dt{color:#3c6b53;font-weight:700;white-space:normal;overflow-wrap:break-word}
+  .pay-done dd{margin:0;color:#123b28;overflow-wrap:anywhere}
+  .pay-done .btn{font-size:13.5px;padding:10px 15px;margin:0 8px 8px 0}
+  .pay-done .note{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#2f5e47}
+  .plan .btn.pay-email{margin-top:12px;border-color:#c7d2dd;color:var(--navy);background:#fff;font-size:14px;padding:11px 16px;font-weight:700}
+  .plan .btn.pay-email:hover{background:var(--bg);border-color:var(--teal);color:var(--teal)}
+
   /* Table */
   .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
   table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
@@ -231,6 +264,9 @@
     .sample-cta .btn{width:100%}
     .contact .wrap{padding-top:52px;padding-bottom:52px}
     .contact-card{padding:22px}
+    .pay-done dl{grid-template-columns:1fr;gap:2px}
+    .pay-done dt{margin-top:8px}
+    .pay-done dt:first-child{margin-top:0}
   }
 </style>
 <script type="application/ld+json">
@@ -250,7 +286,7 @@
   "offers": [
     {"@type": "Offer", "name": "Basic — Public-Record Report", "price": "79", "priceCurrency": "USD", "description": "1 supplier, 8-page English PDF, delivered 24–48 hours after complete details."},
     {"@type": "Offer", "name": "Deep — Two-Supplier Comparison", "price": "149", "priceCurrency": "USD", "description": "2 suppliers side by side plus 3 competitor public-record snapshots, 14–16 pages, 3 days."},
-    {"@type": "Offer", "name": "Watch — Monthly Monitoring", "price": "29", "priceCurrency": "USD", "description": "Up to 5 suppliers re-checked monthly, English change-alert email. Billed monthly; cancel anytime."}
+    {"@type": "Offer", "name": "Watch — Monthly Monitoring", "price": "29", "priceCurrency": "USD", "description": "Up to 5 suppliers re-checked monthly, English change-alert email. Month 1 is a one-time $29 payment made on this page; renewal is arranged by email before month 2 — cancel anytime by email before renewal."}
   ]
 }
 </script>
@@ -283,7 +319,7 @@
         <h1 id="hero-title">Know what Korea's public records say about your supplier.</h1>
         <p class="sub">An 8-page English due-diligence report built from official Korean registers. Every fact dated. Every source named. No scores, no guesses.</p>
         <div class="actions">
-          <a class="btn btn-amber" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20report%20%E2%80%94%20Basic%20(%2479)&body=Hello%2C%20I%27d%20like%20the%20Basic%20report%20(%2479%2C%208-page%20English%20PDF).%0A%0ASupplier%20legal%20name%3A%0ABusiness%20registration%20number%20(10%20digits)%3A%0AWebsite%20or%20store%20URL%3A%0AProduct%20or%20model%3A%0AWhat%20I%27m%20deciding%3A%0A%0AThank%20you.">Get the Basic report — $79</a>
+          <a class="btn btn-amber" href="#pricing">Get the Basic report — $79</a>
           <a class="btn btn-ghost" href="#sample">See a sample report</a>
           <a class="btn btn-ghost" href="#pricing">Track 5 suppliers — $29/mo</a>
         </div>
@@ -360,7 +396,22 @@
             <li>Manual public web-footprint check, no login</li>
             <li>Source &amp; retrieval log — every fact dated</li>
           </ul>
-          <a class="btn btn-teal btn-block" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20report%20%E2%80%94%20Basic%20(%2479)&body=Hello%2C%20I%27d%20like%20the%20Basic%20report%20(%2479%2C%208-page%20English%20PDF).%0A%0ASupplier%20legal%20name%3A%0ABusiness%20registration%20number%20(10%20digits)%3A%0AWebsite%20or%20store%20URL%3A%0AProduct%20or%20model%3A%0AWhat%20I%27m%20deciding%3A%0A%0AThank%20you.">Order Basic — $79</a>
+          <div class="pay" id="pay-basic" data-tier="basic">
+            <p class="pay-title">Pay now · PayPal / debit or credit card · USD</p>
+            <label class="pay-consent" for="consent-basic">
+              <input type="checkbox" id="consent-basic" class="pay-consent-cb" data-tier="basic">
+              <span>I understand this report is based on public administrative data only — not a site visit, credit guarantee, or legal advice.</span>
+            </label>
+            <p class="pay-locked" id="locked-basic">Tick the box above to enable the PayPal and card buttons.</p>
+            <div class="pp-wrap is-locked" id="ppwrap-basic" aria-disabled="true">
+              <div class="pp-slot" id="pp-paypal-basic"></div>
+              <div class="pp-slot" id="pp-card-basic"></div>
+            </div>
+            <p class="pay-cards" id="cardnote-basic">Card payments: use the “Debit or Credit Card” button where PayPal offers it for your country, or choose card checkout inside the PayPal window.</p>
+            <p class="pay-status" id="status-basic" role="status" aria-live="polite"></p>
+            <div class="pay-done" id="done-basic" hidden></div>
+          </div>
+          <a class="btn btn-outline btn-block pay-email" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20report%20%E2%80%94%20Basic%20(%2479)&body=Hello%2C%20I%27d%20like%20the%20Basic%20report%20(%2479%2C%208-page%20English%20PDF).%0A%0ASupplier%20legal%20name%3A%0ABusiness%20registration%20number%20(10%20digits)%3A%0AWebsite%20or%20store%20URL%3A%0AProduct%20or%20model%3A%0AWhat%20I%27m%20deciding%3A%0A%0AThank%20you.">Order Basic by email — $79</a>
         </article>
 
         <!-- DEEP -->
@@ -378,7 +429,22 @@
             <li>Priority 24 h delivery available on request (+$25)</li>
             <li>30-minute Q&amp;A by message — no call</li>
           </ul>
-          <a class="btn btn-teal btn-block" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20comparison%20%E2%80%94%20Deep%20(%24149)&body=Hello%2C%20I%27d%20like%20the%20Deep%20report%20(%24149%2C%202%20suppliers%20%2B%203%20competitors).%0A%0ASupplier%20A%20legal%20name%3A%0ASupplier%20A%20registration%20number%3A%0ASupplier%20B%20legal%20name%3A%0ASupplier%20B%20registration%20number%3A%0AProduct%20category%3A%0AWhat%20I%27m%20deciding%3A%0A%0AThank%20you.">Order Deep — $149</a>
+          <div class="pay" id="pay-deep" data-tier="deep">
+            <p class="pay-title">Pay now · PayPal / debit or credit card · USD</p>
+            <label class="pay-consent" for="consent-deep">
+              <input type="checkbox" id="consent-deep" class="pay-consent-cb" data-tier="deep">
+              <span>I understand this report is based on public administrative data only — not a site visit, credit guarantee, or legal advice.</span>
+            </label>
+            <p class="pay-locked" id="locked-deep">Tick the box above to enable the PayPal and card buttons.</p>
+            <div class="pp-wrap is-locked" id="ppwrap-deep" aria-disabled="true">
+              <div class="pp-slot" id="pp-paypal-deep"></div>
+              <div class="pp-slot" id="pp-card-deep"></div>
+            </div>
+            <p class="pay-cards" id="cardnote-deep">Card payments: use the “Debit or Credit Card” button where PayPal offers it for your country, or choose card checkout inside the PayPal window.</p>
+            <p class="pay-status" id="status-deep" role="status" aria-live="polite"></p>
+            <div class="pay-done" id="done-deep" hidden></div>
+          </div>
+          <a class="btn btn-outline btn-block pay-email" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20comparison%20%E2%80%94%20Deep%20(%24149)&body=Hello%2C%20I%27d%20like%20the%20Deep%20report%20(%24149%2C%202%20suppliers%20%2B%203%20competitors).%0A%0ASupplier%20A%20legal%20name%3A%0ASupplier%20A%20registration%20number%3A%0ASupplier%20B%20legal%20name%3A%0ASupplier%20B%20registration%20number%3A%0AProduct%20category%3A%0AWhat%20I%27m%20deciding%3A%0A%0AThank%20you.">Order Deep by email — $149</a>
         </article>
 
         <!-- WATCH -->
@@ -394,14 +460,30 @@
             <li>English change-alert email within one business day when a tracked field changes</li>
             <li>Tracked: registration status, new filings, new or expired certificates, recalls, trademark applications</li>
             <li>Monthly cadence, not real-time monitoring</li>
-            <li>Cancel anytime</li>
+            <li>Cancel anytime by email before renewal — month 1 is paid once, no automatic renewal</li>
           </ul>
-          <a class="btn btn-teal btn-block" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20monitoring%20%E2%80%94%20Watch%20(%2429%2Fmonth)&body=Hello%2C%20I%27d%20like%20to%20start%20Watch%20(%2429%2Fmonth%2C%20up%20to%205%20suppliers).%0A%0ASupplier%20legal%20names%20and%20registration%20numbers%3A%0A%0AThank%20you.">Start Watch — $29/mo</a>
+          <div class="pay" id="pay-watch" data-tier="watch">
+            <p class="pay-title">Pay now · PayPal / debit or credit card · USD</p>
+            <p class="pay-note"><b>1st month one-time payment — cancel anytime by email before renewal.</b> This checkout charges $29 for month 1 only — there is no automatic renewal. We email you before month 2 to ask whether to continue.</p>
+            <label class="pay-consent" for="consent-watch">
+              <input type="checkbox" id="consent-watch" class="pay-consent-cb" data-tier="watch">
+              <span>I understand this report is based on public administrative data only — not a site visit, credit guarantee, or legal advice.</span>
+            </label>
+            <p class="pay-locked" id="locked-watch">Tick the box above to enable the PayPal and card buttons.</p>
+            <div class="pp-wrap is-locked" id="ppwrap-watch" aria-disabled="true">
+              <div class="pp-slot" id="pp-paypal-watch"></div>
+              <div class="pp-slot" id="pp-card-watch"></div>
+            </div>
+            <p class="pay-cards" id="cardnote-watch">Card payments: use the “Debit or Credit Card” button where PayPal offers it for your country, or choose card checkout inside the PayPal window.</p>
+            <p class="pay-status" id="status-watch" role="status" aria-live="polite"></p>
+            <div class="pay-done" id="done-watch" hidden></div>
+          </div>
+          <a class="btn btn-outline btn-block pay-email" href="mailto:bytebean.contact@gmail.com?subject=Korea%20supplier%20monitoring%20%E2%80%94%20Watch%20(%2429%2Fmonth)&body=Hello%2C%20I%27d%20like%20to%20start%20Watch%20(%2429%2Fmonth%2C%20up%20to%205%20suppliers).%0A%0ASupplier%20legal%20names%20and%20registration%20numbers%3A%0A%0AThank%20you.">Start Watch by email — $29/mo</a>
         </article>
       </div>
 
       <div class="plans-note">
-        <p class="how"><b>How ordering works:</b> every button opens an email to us with the details we need. No card details are collected on this page. We confirm scope, total price and delivery date in writing before any payment is taken.</p>
+        <p class="how"><b>How ordering works:</b> you can pay right on this page through PayPal's secure checkout — PayPal or debit/credit card, USD, one-time. Card details are entered in PayPal's checkout and are never sent to or stored on our servers. After payment, email us the supplier's legal name and 10-digit BRN with your order number and we start on receipt. Prefer to talk first? Use the email button on any plan; we confirm scope, total price and delivery date in writing before any payment is taken.</p>
         <p class="wl"><b>White-label (waitlist, from $299/month)</b> — sourcing agents and import agencies: up to 10 reports a month under your brand. Waitlist only while capacity is limited. Email us with &ldquo;White-label&rdquo; in the subject.</p>
       </div>
     </div>
@@ -554,7 +636,7 @@
         </details>
         <details>
           <summary>Can you monitor the supplier after the report?</summary>
-          <p>Yes — Watch, $29/month, covers up to 5 suppliers. Each month we re-run the same checks, compare the new snapshot with the previous one and e-mail you an English delta alert within one business day when a tracked field changes (status, filings, certificates, recalls, trademark applications). Monthly cadence, not real-time. Cancel anytime.</p>
+          <p>Yes — Watch, $29/month, covers up to 5 suppliers. Each month we re-run the same checks, compare the new snapshot with the previous one and e-mail you an English delta alert within one business day when a tracked field changes (status, filings, certificates, recalls, trademark applications). Monthly cadence, not real-time. Month 1 is a one-time $29 payment on this page; renewal is arranged by email before month 2 — cancel anytime by email before renewal.</p>
         </details>
         <details>
           <summary>What if something in the report is wrong?</summary>
@@ -570,7 +652,7 @@
       <div>
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">Before you order, send four things.</h2>
-        <p class="sub">One email is enough. We reply within one business day (KST, UTC+9) and confirm scope, total price and delivery date in writing before any payment is taken.</p>
+        <p class="sub">One email is enough — or pay on this page by PayPal or card and email us the supplier details with your order number. We reply within one business day (KST, UTC+9); if you email first, we confirm scope, total price and delivery date in writing before any payment is taken.</p>
         <ol>
           <li>Supplier's legal name — Korean and/or English</li>
           <li>10-digit business registration number (BRN), if you have it</li>
@@ -587,7 +669,7 @@
           <div><span>Reply time</span><b>Within 1 business day</b></div>
           <div><span>Time zone</span><b>Seoul (UTC+9)</b></div>
           <div><span>Report language</span><b>English</b></div>
-          <div><span>Payment</span><b>Arranged by email after scope is confirmed</b></div>
+          <div><span>Payment</span><b>PayPal or card (USD) on this page · or arranged by email</b></div>
         </div>
       </aside>
     </div>
@@ -614,6 +696,331 @@
     <p class="copy">© 2026 Bytebean Public-Record Research Desk. Last reviewed 25 December 2026.</p>
   </div>
 </footer>
+
+<script>
+/* Direct checkout — PayPal Orders v2 (USD, client-side capture) behind a required consent checkbox,
+   once per plan: Basic $79 · Deep $149 · Watch $29 (month 1 only). No server, no fixed cost,
+   no automatic renewal. The PayPal client-id is the live one already serving bestktnet-art/saju-pg
+   (read-only reuse; saju-pg itself was not modified). */
+(function(){
+  'use strict';
+  var PAYPAL_CLIENT_ID = 'BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E';
+  var CONTACT = 'bytebean.contact@gmail.com';
+  var TIERS = {
+    basic: {
+      usd: '79.00', usdLabel: '$79.00',
+      name: 'Basic — Public-Record Report (1 supplier · 8-page English PDF)',
+      shortName: 'Basic report',
+      desc: 'Korea Supplier Public-Record Report — Basic (1 supplier, 8-page PDF)',
+      delivery: 'Basic delivery: 24–48 hours after complete details',
+      customId: 'kr-supplier-dd-basic'
+    },
+    deep: {
+      usd: '149.00', usdLabel: '$149.00',
+      name: 'Deep — Two-Supplier Comparison (2 suppliers + 3 competitors · 14–16 pages)',
+      shortName: 'Deep report',
+      desc: 'Korea Supplier Public-Record Report — Deep (2-supplier comparison)',
+      delivery: 'Deep delivery: 3 days after complete details',
+      customId: 'kr-supplier-dd-deep'
+    },
+    watch: {
+      usd: '29.00', usdLabel: '$29.00',
+      name: 'Watch — Monthly Monitoring, month 1 only (up to 5 suppliers)',
+      shortName: 'Watch — month 1',
+      desc: 'Korea Supplier Watch — Monthly Monitoring, month 1 only (up to 5 suppliers)',
+      delivery: 'This payment covers month 1 only — 1st month one-time payment, cancel anytime by email before renewal (there is no automatic renewal; we email you before month 2 to ask whether to continue)',
+      watchNote: 'Covers month 1 only — 1st month one-time payment, cancel anytime by email before renewal.',
+      customId: 'kr-supplier-dd-watch-month1'
+    }
+  };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var MSG = {
+    loading: function(){ return 'Loading PayPal / card checkout…'; },
+    ready: function(cf){ return 'PayPal / card checkout is ready — ' + cf.usdLabel + ' USD, one-time.' + (cf.watchNote ? ' ' + cf.watchNote : ''); },
+    gate: function(){ return 'Please tick the confirmation box above first.'; },
+    opening: function(){ return 'Opening the PayPal checkout…'; },
+    confirming: function(){ return 'Confirming your payment with PayPal…'; },
+    canceled: function(){ return 'PayPal checkout was cancelled. No payment was taken — you can try again.'; },
+    mismatch: function(cf){ return 'The captured amount did not match ' + cf.usdLabel + ' USD. No order was recorded — please email ' + CONTACT + '.'; },
+    incomplete: function(cf, st){ return 'PayPal did not complete the payment (status: ' + st + '). No order was recorded.'; },
+    failed: function(cf, err){ return 'PayPal payment could not be completed: ' + err; },
+    busy: function(){ return 'Your payment is already being processed — please wait a moment.'; },
+    paidMsg: function(){ return 'This order has already been paid.'; },
+    sdkfail: function(cf, err){ return 'The PayPal checkout could not be loaded: ' + err + ' Please email ' + CONTACT + ' and we will send a payment link.'; }
+  };
+
+  var sdkPromise = null;
+  var rendered = {};
+  var busy = {};
+  var statusState = {};
+  var paid = {};
+
+  function setStatus(tier, key, err, arg){
+    statusState[tier] = key ? { key: key, err: !!err, arg: arg } : null;
+    var node = document.getElementById('status-' + tier);
+    if (!node) return;
+    var st = statusState[tier];
+    if (!st) { node.textContent = ''; node.className = 'pay-status'; return; }
+    node.textContent = MSG[st.key](TIERS[tier], st.arg);
+    node.className = 'pay-status' + (st.err ? ' err' : '');
+  }
+
+  function loadPayPal(){
+    if (window.paypal && typeof window.paypal.Buttons === 'function') return Promise.resolve(window.paypal);
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = new Promise(function(resolve, reject){
+      var existing = document.getElementById('paypal-sdk-script');
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === 'function') { resolve(window.paypal); return; }
+        existing.addEventListener('load', function(){
+          if (window.paypal && typeof window.paypal.Buttons === 'function') resolve(window.paypal);
+          else reject(new Error('paypal.Buttons unavailable'));
+        });
+        existing.addEventListener('error', function(){ sdkPromise = null; reject(new Error('SDK script failed to load')); });
+        return;
+      }
+      var s = document.createElement('script');
+      s.id = 'paypal-sdk-script';
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(PAYPAL_CLIENT_ID) +
+              '&currency=USD&intent=capture&components=buttons&locale=en_US';
+      s.async = true;
+      s.onload = function(){
+        if (window.paypal && typeof window.paypal.Buttons === 'function') resolve(window.paypal);
+        else { sdkPromise = null; reject(new Error('paypal.Buttons unavailable')); }
+      };
+      s.onerror = function(){
+        sdkPromise = null;
+        try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+        reject(new Error('SDK script failed to load'));
+      };
+      document.body.appendChild(s);
+    });
+    return sdkPromise;
+  }
+
+  function guard(tier){
+    var cb = document.getElementById('consent-' + tier);
+    if (!cb || !cb.checked) return MSG.gate();
+    if (busy[tier]) return MSG.busy();
+    if (paid[tier]) return MSG.paidMsg();
+    return '';
+  }
+
+  function buttonConfig(tier, funding){
+    return {
+      style: { layout: 'vertical', shape: 'rect', height: 44, label: 'paypal' },
+      fundingSource: funding,
+      onClick: function(data, actions){
+        var g = guard(tier);
+        if (g) { setStatus(tier, 'gate', true); return actions.reject(); }
+        return actions.resolve();
+      },
+      createOrder: function(data, actions){
+        var g = guard(tier);
+        if (g) { setStatus(tier, 'gate', true); return Promise.reject(new Error(g)); }
+        busy[tier] = true;
+        setStatus(tier, 'opening');
+        var cf = TIERS[tier];
+        var req = actions.order.create({
+          intent: 'CAPTURE',
+          purchase_units: [{
+            description: cf.desc,
+            custom_id: cf.customId,
+            amount: { currency_code: 'USD', value: cf.usd }
+          }],
+          application_context: { brand_name: 'Bytebean', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' }
+        });
+        return Promise.resolve(req).catch(function(err){
+          busy[tier] = false;
+          setStatus(tier, 'failed', true, (err && err.message) ? err.message : 'unknown error');
+          throw err;
+        });
+      },
+      onApprove: function(data, actions){
+        setStatus(tier, 'confirming');
+        return actions.order.capture().then(function(details){
+          handleCaptured(tier, data, details);
+        }, function(err){
+          busy[tier] = false;
+          setStatus(tier, 'failed', true, (err && err.message) ? err.message : 'unknown error');
+        });
+      },
+      onCancel: function(){
+        busy[tier] = false;
+        setStatus(tier, 'canceled');
+      },
+      onError: function(err){
+        busy[tier] = false;
+        setStatus(tier, 'failed', true, (err && err.message) ? err.message : (typeof err === 'string' ? err : 'unknown error'));
+      }
+    };
+  }
+
+  function renderOne(paypal, tier, funding, slot){
+    return new Promise(function(resolve, reject){
+      if (!slot) { resolve(); return; }
+      try {
+        var buttons = paypal.Buttons(buttonConfig(tier, funding));
+        var r = buttons.render(slot);
+        if (r && typeof r.then === 'function') r.then(resolve, reject); else resolve();
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function ensureButtons(tier){
+    if (rendered[tier]) { if (!paid[tier] && busy[tier] !== true) setStatus(tier, 'ready'); return; }
+    rendered[tier] = true;
+    setStatus(tier, 'loading');
+    loadPayPal().then(function(paypal){
+      var paypalSlot = document.getElementById('pp-paypal-' + tier);
+      var cardSlot = document.getElementById('pp-card-' + tier);
+      var paypalFunding = (paypal.FUNDING && paypal.FUNDING.PAYPAL) ? paypal.FUNDING.PAYPAL : 'paypal';
+      var paypalJob = renderOne(paypal, tier, paypalFunding, paypalSlot);
+      var cardJob;
+      if (paypal.FUNDING && paypal.FUNDING.CARD && cardSlot) {
+        /* No isFundingEligible() in this SDK build: render the CARD button and hide the slot if PayPal refuses. */
+        cardJob = renderOne(paypal, tier, paypal.FUNDING.CARD, cardSlot).catch(function(){
+          if (cardSlot) cardSlot.style.display = 'none';
+        });
+      } else {
+        if (cardSlot) cardSlot.style.display = 'none';
+        cardJob = Promise.resolve();
+      }
+      return Promise.all([paypalJob, cardJob]).then(function(){
+        if (!paid[tier]) setStatus(tier, 'ready');
+      }, function(err){
+        rendered[tier] = false;
+        setStatus(tier, 'sdkfail', true, (err && err.message) ? err.message : 'unknown error');
+      });
+    }).catch(function(err){
+      rendered[tier] = false;
+      setStatus(tier, 'sdkfail', true, (err && err.message) ? err.message : 'unknown error');
+    });
+  }
+
+  function mailtoFor(tier){
+    var cf = TIERS[tier], o = paid[tier];
+    var subject = 'PayPal order ' + o.paypalOrderId + ' — ' + cf.shortName;
+    var lines = [
+      'Hello Bytebean,',
+      '',
+      'I have paid via PayPal. Please confirm my order and start the report.',
+      '',
+      'PayPal order ID: ' + o.paypalOrderId,
+      'Receipt / capture ID: ' + o.captureId,
+      'Service: ' + cf.name,
+      'Amount paid: ' + cf.usdLabel + ' USD (one-time)',
+      'Buyer e-mail: ' + (o.email || '(see PayPal receipt)'),
+      'Payer name: ' + (o.payerName || ''),
+      '',
+      "Supplier legal name (Korean and/or English):",
+      'Business registration number (10 digits, BRN):',
+      'Website or store URL:',
+      'Product or model:',
+      'What I am deciding:',
+      ''
+    ];
+    return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function renderDone(tier){
+    var o = paid[tier], node = document.getElementById('done-' + tier);
+    if (!o || !node) return;
+    var cf = TIERS[tier];
+    var sub = 'Payment received — we start on receipt. Now email your supplier\'s legal name, 10-digit business registration number (BRN) and website to ' + CONTACT + ', quoting the order number below so we can match your payment. ' + cf.delivery + '.';
+    var rows = [
+      ['PayPal order ID', o.paypalOrderId],
+      ['Receipt / capture ID', o.captureId],
+      ['Amount paid', cf.usdLabel + ' USD' + (tier === 'watch' ? ' (month 1, one-time)' : ' (one-time)')],
+      ['Buyer e-mail', o.email || 'See your PayPal receipt'],
+      ['Service', cf.name]
+    ];
+    var html = '<h4>Payment received — order recorded</h4>' +
+      '<p class="done-sub">' + esc(sub) + '</p>' +
+      '<dl>' + rows.map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<a class="btn btn-teal done-mail" href="' + esc(mailtoFor(tier)) + '">Email order number &amp; supplier details</a>' +
+      '<button type="button" class="btn btn-outline done-copy">Copy order number</button>' +
+      '<p class="note">Payments are processed by PayPal; card details are never sent to or stored on our servers. Keep the PayPal receipt for your records. This report is based on public administrative data only — not a site visit, credit guarantee, or legal advice.</p>';
+    node.innerHTML = html;
+    node.hidden = false;
+    var copyBtn = node.querySelector('.done-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      var txt = o.paypalOrderId;
+      function done(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy order number'; }, 1800); }
+      function fail(){ copyBtn.textContent = 'Select the ID above to copy'; }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+        else fail();
+      } catch (e) { fail(); }
+    });
+  }
+
+  function handleCaptured(tier, data, details){
+    busy[tier] = false;
+    var cf = TIERS[tier];
+    var status = (details && details.status) ? String(details.status).toUpperCase() : '';
+    if (status !== 'COMPLETED') { setStatus(tier, 'incomplete', true, status || 'UNKNOWN'); return; }
+    var capture = null, amount = null;
+    try {
+      var unit = details.purchase_units && details.purchase_units[0];
+      capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      amount = capture && capture.amount;
+    } catch (e) {}
+    if (!amount || String(amount.currency_code) !== 'USD' || Number(amount.value) !== Number(cf.usd)) {
+      setStatus(tier, 'mismatch', true);
+      return;
+    }
+    var paypalOrderId = (details && details.id) ? String(details.id) : String((data && data.orderID) || '');
+    var captureId = (capture && capture.id) ? String(capture.id) : paypalOrderId;
+    var payer = (details && details.payer) ? details.payer : {};
+    var email = payer.email_address ? String(payer.email_address) : '';
+    var payerName = '';
+    try { if (payer.name) payerName = [payer.name.given_name, payer.name.surname].filter(Boolean).join(' '); } catch (e) {}
+    paid[tier] = { paypalOrderId: paypalOrderId, captureId: captureId, amount: cf.usd, usdLabel: cf.usdLabel, email: email, payerName: payerName };
+    var cb = document.getElementById('consent-' + tier);
+    if (cb) cb.disabled = true;
+    var wrap = document.getElementById('ppwrap-' + tier);
+    if (wrap) { wrap.classList.remove('is-locked'); wrap.setAttribute('aria-disabled', 'false'); wrap.style.display = 'none'; }
+    var locked = document.getElementById('locked-' + tier);
+    if (locked) locked.hidden = true;
+    var note = document.getElementById('cardnote-' + tier);
+    if (note) note.hidden = true;
+    setStatus(tier, null);
+    renderDone(tier);
+  }
+
+  var cbs = document.querySelectorAll('.pay-consent-cb');
+  Array.prototype.forEach.call(cbs, function(cb){
+    cb.addEventListener('change', function(){
+      var tier = cb.getAttribute('data-tier');
+      var wrap = document.getElementById('ppwrap-' + tier);
+      var locked = document.getElementById('locked-' + tier);
+      if (!cb.checked) {
+        if (wrap) { wrap.classList.add('is-locked'); wrap.setAttribute('aria-disabled', 'true'); }
+        if (locked) locked.hidden = false;
+        if (!paid[tier]) setStatus(tier, null);
+        return;
+      }
+      if (wrap) { wrap.classList.remove('is-locked'); wrap.setAttribute('aria-disabled', 'false'); }
+      if (locked) locked.hidden = true;
+      ensureButtons(tier);
+    });
+  });
+
+  /* Render all three checkouts on load; each stays locked (pointer-events: none) until its box is ticked. */
+  function boot(){
+    Object.keys(TIERS).forEach(function(tier){ ensureButtons(tier); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 
 </body>
 </html>
